@@ -1,0 +1,120 @@
+import type { Article, Post } from "./types";
+
+const ago = (minutes: number) =>
+  new Date(Date.now() - minutes * 60_000).toISOString();
+
+export const mockPosts: Post[] = [
+  {
+    id: "p1",
+    author: "Ananya Rao",
+    handle: "ananya",
+    body: "Shipped dark mode for our reader app today. Took 40 lines thanks to a shared palette hook.",
+    createdAt: ago(12),
+    likes: 42,
+    comments: 6,
+    likedByMe: false,
+    imageUrl: "https://picsum.photos/seed/pulse-p1/800/450",
+  },
+  {
+    id: "p2",
+    author: "Karthik M",
+    handle: "karthikm",
+    body: "Anyone else running Supabase Realtime for comments? Row level security made the auth part painless.",
+    createdAt: ago(48),
+    likes: 17,
+    comments: 11,
+    likedByMe: true,
+  },
+  {
+    id: "p3",
+    author: "Meera Iyer",
+    handle: "meera",
+    body: "Going live at 8 PM with a walkthrough of our HLS setup: FFmpeg packaging, CDN caching and player fallbacks.",
+    createdAt: ago(95),
+    likes: 88,
+    comments: 23,
+    likedByMe: false,
+    imageUrl: "https://picsum.photos/seed/pulse-p3/800/450",
+  },
+  {
+    id: "p4",
+    author: "Rahul Verma",
+    handle: "rahulv",
+    body: "Small tip: keep list items pure and memoised, and a 1,000-row feed stays at 60 fps on a mid-range Android phone.",
+    createdAt: ago(180),
+    likes: 9,
+    comments: 2,
+    likedByMe: false,
+  },
+  {
+    id: "p5",
+    author: "Sana Khan",
+    handle: "sanak",
+    body: "A very long word to check wrapping: supercalifragilisticexpialidocious-internationalisation-localisation. Layout should hold.",
+    createdAt: ago(300),
+    likes: 3,
+    comments: 0,
+    likedByMe: false,
+  },
+];
+
+const lorem =
+  'This is sample article text for the demo app. In the real app this body comes from the news API or the Supabase "articles" table, rendered with the same component. Paragraphs, long titles and missing images are all handled by the layout.';
+
+export const mockArticles: Article[] = [
+  {
+    id: "a1",
+    title: "Chipmakers race to package more memory next to AI accelerators",
+    summary: "Advanced packaging is now the bottleneck, not wafers.",
+    body: `${lorem}\n\n${lorem}`,
+    category: "Tech",
+    source: "Pulse Desk",
+    imageUrl: "https://picsum.photos/seed/pulse-a1/1200/675",
+    publishedAt: ago(30),
+    readMinutes: 4,
+  },
+  {
+    id: "a2",
+    title: "Small businesses move invoicing to UPI-first tools",
+    summary: "Instant settlement is changing how freelancers get paid.",
+    body: `${lorem}\n\n${lorem}`,
+    category: "Business",
+    source: "Pulse Desk",
+    imageUrl: "https://picsum.photos/seed/pulse-a2/1200/675",
+    publishedAt: ago(90),
+    readMinutes: 3,
+  },
+  {
+    id: "a3",
+    title: "Under-19 side clinches the series with a last-over finish",
+    summary: "A 41-ball 70 turned the chase.",
+    body: `${lorem}\n\n${lorem}`,
+    category: "Sports",
+    source: "Pulse Desk",
+    imageUrl: "https://picsum.photos/seed/pulse-a3/1200/675",
+    publishedAt: ago(200),
+    readMinutes: 2,
+  },
+  {
+    id: "a4",
+    title: "Cities test shared data standards for public transport apps",
+    summary: "One feed format, many apps.",
+    body: `${lorem}\n\n${lorem}`,
+    category: "World",
+    source: "Pulse Desk",
+    imageUrl: "https://picsum.photos/seed/pulse-a4/1200/675",
+    publishedAt: ago(400),
+    readMinutes: 5,
+  },
+  {
+    id: "a5",
+    title: "Open-source video players add low-latency HLS by default",
+    summary: "What LL-HLS means for live shopping and sports.",
+    body: `${lorem}\n\n${lorem}`,
+    category: "Tech",
+    source: "Pulse Desk",
+    imageUrl: "https://picsum.photos/seed/pulse-a5/1200/675",
+    publishedAt: ago(720),
+    readMinutes: 6,
+  },
+];
