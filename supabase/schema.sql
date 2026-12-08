@@ -11,7 +11,9 @@ create table public.posts (
   id uuid primary key default gen_random_uuid(),
   author_id uuid not null references public.profiles on delete cascade,
   body text not null check (char_length(body) between 1 and 280),
-  image_url text,
+  -- Path inside the "post-images" storage bucket, never a full URL, so users
+  -- can't make other people's feeds load images from arbitrary hosts.
+  image_path text check (image_path ~ '^[0-9a-f-]{36}/[A-Za-z0-9_-]{1,64}\.(jpg|jpeg|png|webp)$'),
   created_at timestamptz not null default now()
 );
 create index posts_created_at_idx on public.posts (created_at desc);
@@ -44,7 +46,7 @@ create table public.articles (
 
 -- Feed view with counts, plus whether the signed-in user liked each post.
 create view public.posts_with_counts with (security_invoker = true) as
-select p.id, p.body, p.image_url, p.created_at,
+select p.id, p.body, p.image_path, p.created_at,
        pr.name as author_name, pr.handle as author_handle,
        (select count(*) from public.likes l where l.post_id = p.id)::int as like_count,
        (select count(*) from public.comments c where c.post_id = p.id)::int as comment_count,
@@ -68,7 +70,8 @@ alter table public.articles enable row level security;
 create policy "profiles are public" on public.profiles for select using (true);
 create policy "own profile" on public.profiles for all using (auth.uid() = id) with check (auth.uid() = id);
 create policy "posts are public" on public.posts for select using (true);
-create policy "write own posts" on public.posts for insert with check (auth.uid() = author_id);
+create policy "write own posts" on public.posts for insert
+  with check (auth.uid() = author_id and (image_path is null or image_path like auth.uid()::text || '/%'));
 create policy "delete own posts" on public.posts for delete using (auth.uid() = author_id);
 create policy "likes are public" on public.likes for select using (true);
 create policy "own likes" on public.likes for all using (auth.uid() = user_id) with check (auth.uid() = user_id);

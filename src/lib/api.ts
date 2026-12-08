@@ -24,7 +24,9 @@ export async function getPosts(): Promise<Post[]> {
     author: r.author_name,
     handle: r.author_handle,
     body: r.body,
-    imageUrl: r.image_url ?? undefined,
+    imageUrl: r.image_path
+      ? supabase!.storage.from('post-images').getPublicUrl(r.image_path).data.publicUrl
+      : undefined,
     createdAt: r.created_at,
     likes: r.like_count,
     comments: r.comment_count,
